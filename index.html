@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9381195976626834" crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23DAA520' stroke='%23B8860B' stroke-width='4'/%3E%3Ctext x='50' y='68' font-size='54' font-weight='bold' fill='%23B8860B' text-anchor='middle' font-family='serif'%3Es%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cash Cow</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f9f8f4;color:#1a1a1a;font-family:Inter,sans-serif}
+#bg-canvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.content{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="content" id="app"></div>
+
+<script>
+// three bg
+(function(){const c=document.getElementById('bg-canvas'),s=new THREE.Scene(),m=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,1e3),r=new THREE.WebGLRenderer({canvas:c,alpha:true});r.setSize(innerWidth,innerHeight),r.setPixelRatio(Math.min(devicePixelRatio,2));const g=new THREE.BufferGeometry(),p=new Float32Array(2e3*3);for(let i=0;i<2e3*3;i++)p[i]=(Math.random()-.5)*30;g.setAttribute('position',new THREE.BufferAttribute(p,3));const t=new THREE.PointsMaterial({color:0xC5A059,size:.03,transparent:true,opacity:.4,blending:THREE.AdditiveBlending}),q=new THREE.Points(g,t);s.add(q),m.position.z=10;function a(){q.rotation.y+=5e-4,r.render(s,m),requestAnimationFrame(a)}a(),addEventListener('resize',()=>{m.aspect=innerWidth/innerHeight,m.updateProjectionMatrix(),r.setSize(innerWidth,innerHeight)})})();
+
+const API='https://wangtaiyang.com';
+const PAGE=(articles,links)=>`
+<nav class="fixed top-0 w-full bg-[#F9F8F4]/90 backdrop-blur z-50 border-b border-[#1a1a1a]/5">
+  <div class="max-w-6xl mx-auto px-6 h-auto py-3">
+    <div class="flex items-center justify-between mb-1">
+      <a href="/" class="font-serif text-xl tracking-tight"><span style="display:inline-block;animation:spin 4s linear infinite"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="24" height="24" style="vertical-align:middle;margin-right:4px"><circle cx="50" cy="50" r="45" fill="#DAA520" stroke="#B8860B" stroke-width="4"/><text x="50" y="68" font-size="54" font-weight="bold" fill="#B8860B" text-anchor="middle" font-family="serif">s</text></svg></span> Cash Cow</a>
+      <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+      <div class="flex gap-4 text-sm">
+        <a href="#about" class="hover:text-[#C5A059]">About</a>
+        <a href="#coverage" class="hover:text-[#C5A059]">Coverage</a>
+        <a href="#news" class="hover:text-[#C5A059]">News</a>
+      </div>
+    </div>
+    <div class="flex gap-3 text-xs text-[#1a1a1a]/50 flex-wrap">
+      ${links.map(l=>`<a href="${l.url}" target="_blank" class="hover:text-[#C5A059]">${l.label}</a>`).join('')}
+    </div>
+  </div>
+</nav>
+<main class="pt-16">
+  <section class="max-w-5xl mx-auto px-6 py-24 md:py-32 text-center">
+    <h1 class="font-serif text-5xl md:text-7xl font-semibold tracking-tight mb-6">Cash Cow</h1>
+    <p class="text-xl md:text-2xl text-[#1a1a1a]/70 font-light max-w-2xl mx-auto">Global financial markets — daily wrap in plain English</p>
+  </section>
+  <section id="about" class="max-w-4xl mx-auto px-6 py-20">
+    <h2 class="font-serif text-3xl mb-8">About</h2>
+    <div class="space-y-4 text-[#1a1a1a]/80 leading-relaxed">
+      <p>Cash Cow delivers a daily roundup of global financial market news. Equities, commodities, FX, crypto, central bank policy — curated and translated into clear English. Updated every afternoon (JST).</p>
+      <p>Coverage spans US, China, Japan, EU, and emerging markets. No paywall, no noise, just what moved the markets today.</p>
+    </div>
+  </section>
+  <section id="coverage" class="bg-[#1a1a1a] text-[#F9F8F4] py-20">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="font-serif text-3xl mb-10">What We Cover</h2>
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        ${['US & Global Equities|S&P 500, Nasdaq, Nikkei, Hang Seng, Shanghai Composite','Commodities & FX|Oil, gold, copper, USD/JPY, EUR/USD, crypto','Central Banks & Policy|Fed, BOJ, PBOC, ECB — rates, minutes, forward guidance'].map(s=>{const[t,d]=s.split('|');return`<div class="p-8 border border-[#F9F8F4]/10"><h3 class="font-serif text-lg text-[#C5A059] mb-3">${t}</h3><p class="text-sm text-[#F9F8F4]/50">${d}</p></div>`}).join('')}
+      </div>
+    </div>
+  </section>
+  <section class="max-w-4xl mx-auto px-6 py-20 text-center">
+    <p class="text-xs text-[#1a1a1a]/30 tracking-widest uppercase mb-3">Categories</p>
+    <div class="flex flex-wrap justify-center gap-2">${['Finance','Technology','Lifestyle','Culture','Tech News'].map(c=>`<span class="px-3 py-1 text-xs bg-white/60 border border-[#1a1a1a]/10 text-[#1a1a1a]/60">${c}</span>`).join('')}</div>
+    <div class="mt-8"><a href="/admin" class="text-xs text-[#1a1a1a]/30 hover:text-[#C5A059]">admin</a></div>
+  </section>
+  <section id="news" class="max-w-4xl mx-auto px-6 py-20 border-t border-[#1a1a1a]/5">
+    <h2 class="font-serif text-3xl mb-8">Daily Brief</h2>
+    <div class="space-y-6" id="articles"></div>
+  </section>
+  <section class="max-w-4xl mx-auto px-6 py-12 border-t border-[#1a1a1a]/5">
+    <h2 class="font-serif text-xl mb-6 text-center">Links</h2>
+    <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#1a1a1a]/50">${links.map(l=>`<a href="${l.url}" target="_blank">${l.label}</a>`).join('')}</div>
+  </section>
+  <footer class="border-t border-[#1a1a1a]/5 py-8 text-center text-xs text-[#1a1a1a]/30">Cash Cow</footer>
+</main>`;
+
+const ADMIN_PAGE=()=>`
+<nav class="border-b border-[#1a1a1a]/5 py-4 px-6 max-w-4xl mx-auto"><a href="/" class="text-xs text-[#1a1a1a]/30 hover:text-[#C5A059]">← back</a></nav>
+<div class="max-w-3xl mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="font-serif text-2xl">Admin</h1>
+    <a href="${API}/admin/" target="_blank" class="text-xs bg-[#C5A059]/10 text-[#C5A059] px-3 py-1 rounded">Edit on wangtaiyang.com →</a>
+  </div>
+  <div id="admin-articles"></div>
+</div>`;
+
+const ARTICLE_PAGE=(a)=>`
+<nav class="border-b border-[#1a1a1a]/5 py-4 px-6 max-w-4xl mx-auto"><a href="/" class="text-xs text-[#1a1a1a]/30 hover:text-[#C5A059]">← back</a></nav>
+<article class="max-w-3xl mx-auto px-6 py-12">
+  <time class="text-xs text-[#1a1a1a]/40">${a.date}</time>
+  <h1 class="font-serif text-3xl mt-2 mb-8">${a.title}</h1>
+  <div class="text-sm text-[#1a1a1a]/70 leading-relaxed space-y-4">${a.content_html}</div>
+</article>`;
+
+const LINKS=[
+  {label:'Movie',url:'https://kvideo.83841117.xyz/'},{label:'Design Tools',url:'https://tools.wangtaiyang.com/'},{label:'Mind Map',url:'https://mind.wangtaiyang.com/'},{label:'Exchange Rate',url:'https://hl.wangtaiyang.com/'},{label:'IT Tools',url:'https://ittools.wangtaiyang.com/'},{label:'Forum',url:'https://discuss.wangtaiyang.com/'},{label:'Calculator',url:'https://calculation.wangtaiyang.com/'},{label:'IP',url:'https://ip.wangtaiyang.com/'},{label:'I-Ching',url:'https://zhouyi.wangtaiyang.com/'},{label:'MBTI',url:'https://mbti.wangtaiyang.com/'},{label:'Resume',url:'https://r.wangtaiyang.com/'}
+];
+
+let articles=[];
+
+function init(){
+  document.getElementById('app').innerHTML=PAGE([],LINKS);
+  const path=location.pathname;
+  if(path==='/admin'){renderAdmin();return}
+  if(path.startsWith('/article/')){const slug=path.split('/article/')[1];renderArticle(slug);return}
+  
+  (async()=>{try{
+    const r=await fetch('/data/articles.json');
+    articles=await r.json();
+  }catch{}
+  renderHome();})();
+}
+
+function renderHome(){
+  const el=document.getElementById('articles');
+  el.innerHTML=articles.slice().reverse().map(a=>{
+    const en=a.contentText||'';
+    const html='<p>'+en.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br/>')+'</p>';
+    return `<article class="p-6 bg-white/60 border border-[#1a1a1a]/5">
+      <div class="flex justify-between items-start mb-2 flex-wrap gap-2">
+        <a href="/article/${a.slug}" class="font-serif text-lg hover:text-[#C5A059]">${a.title}</a>
+        <div class="flex gap-2 items-center shrink-0"><time class="text-xs text-[#1a1a1a]/40">${a.date}</time></div>
+      </div>
+      <div class="text-sm text-[#1a1a1a]/70 leading-relaxed">${html}</div>
+    </article>`;
+  }).join('');
+}
+
+function renderArticle(slug){
+  (async()=>{let a;try{
+    if(!articles.length){const r=await fetch('/data/articles.json');articles=await r.json();}
+    a=articles.find(x=>x.slug===slug);
+  }catch{}
+  if(!a){document.getElementById('app').innerHTML='<p class="p-6">Not found</p>';return}
+  document.getElementById('app').innerHTML=ARTICLE_PAGE({date:a.date,title:a.title,content_html:a.content_html});
+  })();
+}
+function renderAdmin(){
+  document.getElementById('app').innerHTML=ADMIN_PAGE();
+  fetch(API+'/admin/getList/1/',{headers:{'Authorization':'Basic '+btoa('admin:tyyyyy66')}})
+    .then(r=>r.json()).then(list=>{
+      const el=document.getElementById('admin-articles');
+      el.innerHTML=list.slice().reverse().map(a=>`<div class="p-4 bg-white border border-[#1a1a1a]/5 mb-3"><div class="flex justify-between items-start gap-2"><div><span class="text-xs text-[#1a1a1a]/40">${(a.createDate||'').replace('T',' ')}</span><p class="text-sm mt-1">${a.title}</p></div><a href="${API}/admin/edit/${a.id}/" target="_blank" class="text-[10px] text-[#1a1a1a]/30 hover:text-[#C5A059] shrink-0 mt-1">edit</a></div></div>`).join('');
+    });
+}
+
+// SPArouting via hash/navigation
+document.addEventListener('click',e=>{
+  const A=e.target.closest('a');
+  if(!A||!A.href)return;
+  const u=new URL(A.href);
+  if(u.origin!==location.origin||A.target==='_blank')return;
+  e.preventDefault();
+  history.pushState({},'',u.pathname);
+  init();
+});
+window.addEventListener('popstate',init);
+
+init();
+</script>
+</body>
+</html>
