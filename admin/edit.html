@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash Cow Edit</title>
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-gray-100 p-8">
+<div class="max-w-3xl mx-auto">
+<h1 class="text-2xl font-bold mb-6">编辑文章</h1>
+
+<div class="mb-4"><label class="block text-sm font-medium mb-1">标题</label>
+<input id="title" class="w-full border rounded px-3 py-2"></div>
+
+<div class="mb-4"><label class="block text-sm font-medium mb-1">描述</label>
+<textarea id="desc" rows="2" class="w-full border rounded px-3 py-2"></textarea></div>
+
+<div class="mb-4"><label class="block text-sm font-medium mb-1">正文 (Markdown)</label>
+<textarea id="content" rows="20" class="w-full border rounded px-3 py-2 font-mono text-sm"></textarea></div>
+
+<div class="flex gap-4">
+<button onclick="save()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">保存</button>
+<button onclick="preview()" class="bg-gray-500 text-white px-4 py-2 rounded">预览</button>
+<span id="status" class="text-sm self-center text-gray-500"></span>
+</div>
+</div>
+
+<script>
+async function load(){
+  const r=await fetch('/data/articles.json');
+  const d=await r.json();
+  const a=d[0];
+  document.getElementById('title').value=a.title;
+  document.getElementById('desc').value=a.description||'';
+  document.getElementById('content').value=a.content;
+}
+async function save(){
+  document.getElementById('status').textContent='保存中...';
+  const a=[{
+    slug:'global-markets-'+new Date().toISOString().slice(0,10).replace(/-/g,''),
+    title:document.getElementById('title').value,
+    description:document.getElementById('desc').value,
+    content:document.getElementById('content').value,
+    date:new Date().toISOString().slice(0,16)
+  }];
+  // Save via CF Pages API needs wrangler or GitHub commit
+  // For now, download JSON
+  const blob=new Blob([JSON.stringify(a,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a2=document.createElement('a');a2.href=url;a2.download='articles.json';a2.click();
+  URL.revokeObjectURL(url);
+  document.getElementById('status').textContent='已下载，手动替换到 data/articles.json 并重新部署';
+}
+function preview(){
+  const w=window.open('','_blank');
+  w.document.write('<pre>'+document.getElementById('content').value+'</pre>');
+}
+load();
+</script></body></html>
